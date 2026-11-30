@@ -3,6 +3,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 {%- comment -%} Google Search Console ownership check (Eddie, 26/11/2026). Keep it, or Search Console stops working. {%- endcomment -%}
 <meta name="google-site-verification" content="0E64A8shDEdPNbtoNULAdWsQp3F-_Ky0uVxDn1TxRPk">
+{%- comment -%} Browser tab and home-screen icon: fox head on dark (Eddie, 30/11/2026). {%- endcomment -%}
+<link rel="icon" type="image/png" sizes="32x32" href="{{ 'favicon-32.png' | asset_url }}">
+<link rel="icon" type="image/png" sizes="192x192" href="{{ 'favicon-192.png' | asset_url }}">
+<link rel="apple-touch-icon" sizes="180x180" href="{{ 'apple-touch-icon.png' | asset_url }}">
 
 {%- liquid
   assign og_title = page_title | default: shop.name
