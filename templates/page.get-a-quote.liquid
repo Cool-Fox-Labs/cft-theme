@@ -113,6 +113,14 @@
             data-ok="{{ 'pages.quote.ok' | t }}"
             data-fail="{{ 'pages.quote.fail' | t }}"></p>
         </form>
+        {%- comment -%} "Use on a new order" on the account page's Artwork tab (Eddie, 30/11/2026) opens this page with ?artwork=<file name>; the request names that file so staff know which artwork to use. {%- endcomment -%}
+        <script>
+          (function () {
+            var name = new URLSearchParams(location.search).get('artwork');
+            var box = document.querySelector('[data-quote-form] textarea[name="garment"]');
+            if (name && box && !box.value) box.value = 'Please use my artwork on file: ' + name.slice(0, 120) + '\n\n';
+          })();
+        </script>
       </section>
     </div>
   </div>
