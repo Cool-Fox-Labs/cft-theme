@@ -311,8 +311,8 @@
     return { left: it.x - w / 2, top: it.y - h / 2, w, h };
   }
   // The design area of a view (Eddie, 25/11/2026): one box per side where
-  // the customer may put designs, any number, anywhere inside. Customers
-  // don't see it; it turns red only when a design goes outside. Print
+  // the customer may put designs, any number, anywhere inside. Always
+  // shown as a faint frame (Eddie, 06/12/2026); red when a design goes outside. Print
   // Studio's "Shop design area" when set (views[].shopArea, % of the photo
   // like psAreas), else a box 14 wide by 16 tall in shape around the side's
   // print areas (Print Studio starts its own the same way). Headwear keeps
@@ -391,7 +391,7 @@
   function placeAll(holder, view, list, selUid, edit) {
     holder.innerHTML = '';
     if (edit) {
-      // The design area: hidden until a design goes outside it.
+      // The design area: always shown, red when a design goes outside it.
       const f = frameOf(view);
       const area = make('div', 'area');
       area.dataset.frame = '';

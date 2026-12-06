@@ -593,9 +593,11 @@ input[type=range] { width: 100%; accent-color: var(--orange); height: 28px }
 
 /* designer canvas: drag to move, drag the corner to resize */
 .zoom { position: absolute; inset: 0 }
-/* the design area: invisible until a design goes outside it (Eddie, 25/11/2026) */
-.area { position: absolute; border: 2px dashed transparent; border-radius: 4px; pointer-events: none }
-.area.out { border-color: #D93025; background: rgba(217, 48, 37, .06) }
+/* the design area: always shown as a faint dashed frame so customers see how
+   much room there is (Eddie, 06/12/2026; hidden before). White dashes with a
+   thin dark edge show on light and dark garments. Red when a design goes outside. */
+.area { position: absolute; border: 2px dashed rgba(255, 255, 255, .9); border-radius: 4px; box-shadow: 0 0 0 1px rgba(0, 0, 0, .28), inset 0 0 0 1px rgba(0, 0, 0, .28); pointer-events: none }
+.area.out { border-color: #D93025; box-shadow: none; background: rgba(217, 48, 37, .06) }
 .dz-warn { margin: 0; padding: 10px 14px; border-radius: 12px; background: #FDECEA; color: #A3261B; font: 600 13px/1.45 var(--f-b); text-align: center }
 .dz-warn[hidden] { display: none }
 .dz-note { display: grid; gap: 0; padding: 14px 16px; border-radius: 14px; background: var(--card); box-shadow: inset 0 0 0 1px var(--line) }
