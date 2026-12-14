@@ -81,8 +81,8 @@
     });
   });
 
-  // Published bulk discount: 10+ 10%, 25+ 20%, 50+ 25%, 100+ 30%.
-  const rate = (quantity) => (quantity >= 100 ? 30 : quantity >= 50 ? 25 : quantity >= 25 ? 20 : quantity >= 10 ? 10 : 0);
+  // Published bulk discount: 5+ 5%, 10+ 10%, 25+ 20%, 50+ 25%, 100+ 30%.
+  const rate = (quantity) => (quantity >= 100 ? 30 : quantity >= 50 ? 25 : quantity >= 25 ? 20 : quantity >= 10 ? 10 : quantity >= 5 ? 5 : 0);
   document.querySelectorAll('[data-bulk]').forEach((card) => {
     const range = card.querySelector('[data-bulk-range]');
     const count = card.querySelector('[data-bulk-count]');
