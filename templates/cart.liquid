@@ -150,8 +150,8 @@
             <h2>{{ 'cart.buy_title' | t }}</h2>
             <p>{%- if quick_count > 0 -%}{{ 'cart.buy_text_quick' | t }}{%- else -%}{{ 'cart.buy_text' | t }}{%- endif -%}</p>
             <p class="basket-total"><span>{{ 'cart.subtotal' | t }}</span><b>{{ cart.total_price | money }}</b></p>
-            {%- comment -%} Quick tees: more than 4 may take longer; a warning only, checkout still works (Eddie, 22/11/2026; 9 changed to 4 on 14/12/2026). {%- endcomment -%}
-            {%- if quick_count > 4 -%}
+            {%- comment -%} Quick tees: more than 9 may take longer; a warning only, checkout still works (Eddie, 22/11/2026). {%- endcomment -%}
+            {%- if quick_count > 9 -%}
               {%- if quick_url == blank -%}{%- assign quick_url = pages['get-a-quote'].url -%}{%- endif -%}
               <p class="quick-over">{{ 'cart.quick_over' | t }}{% if quick_url != blank %} <a href="{{ quick_url }}">{{ 'product.buy_bulk_cta' | t }} <span aria-hidden="true">&rarr;</span></a>{% endif %}</p>
             {%- endif -%}
