@@ -81,7 +81,7 @@
   const posById = (id) => POS.find((p) => p.id === id);
 
   // Bulk discount tiers, by item count across the order.
-  const TIERS = [[100, 30], [50, 25], [25, 20], [10, 10]];
+  const TIERS = [[100, 30], [50, 25], [25, 20], [10, 10], [5, 5]];
   const rate = (n) => (TIERS.find(([min]) => n >= min) || [0, 0])[1];
   const nextTier = (n) => TIERS.map(([min]) => min).reverse().find((min) => min > n);
 
