@@ -149,7 +149,7 @@
         <h1>{{ product.title | escape }}</h1>
       </div>
       {%- comment -%}
-        Under 10 pieces (Eddie, 23/11/2026; moved under the title so it is seen first): the three classic tees point to their
+        Under 5 pieces (Eddie, 23/11/2026, 10 changed to 5 on 14/12/2026; moved under the title so it is seen first): the three classic tees point to their
         same-day quick tee, ordered online with no quote. Only UC301, UC318 and UC306
         are printed same day, so no other product shows this.
       {%- endcomment -%}
@@ -183,7 +183,7 @@
       {%- comment -%} Quote-only garments: "Price on quote" sits just above the button (Eddie, 15/11/2026), so the page opens on colour and sizes. Buy-online garments keep their price at the top. {%- endcomment -%}
       {%- comment -%}
         "Get a quote" from a quick tee (Eddie, 22/11/2026) opens the matching
-        quote-only classic tee, so 10+ orders get the discount. Else the Get a quote page.
+        quote-only classic tee, so 5+ orders get the discount. Else the Get a quote page.
       {%- endcomment -%}
       {%- liquid
         assign bulk_url = pages['get-a-quote'].url | default: routes.collections_url
@@ -279,7 +279,7 @@
       {%- else -%}
         {%- comment -%}
           Buy-online garments (Eddie, 22/11/2026): no discount meter, since Buy now
-          pays the listed price. From 10 items this note points to a quotation instead.
+          pays the listed price. From 5 items (14/12/2026; was 10) this note points to a quotation instead.
         {%- endcomment -%}
         {%- if product.tags contains 'quick-tee' -%}
           <p class="buy-bulk" data-quick-warn hidden><span>{{ 'product.quick_over' | t }}</span><a class="text-btn" href="{{ bulk_url }}">{{ 'product.buy_bulk_cta' | t }} <span aria-hidden="true">&rarr;</span></a></p>
@@ -495,7 +495,7 @@
     "productId": {{ product.id | json }},
     "cartJs": {{ routes.cart_url | append: '.js' | json }},
     "quoteOnly": {{ quote_only | json }},
-    "quickCap": {% if product.tags contains 'quick-tee' %}9{% else %}null{% endif %},
+    "quickCap": {% if product.tags contains 'quick-tee' %}4{% else %}null{% endif %},
     "backPrint": {% if back_addon %}{ "id": {{ back_addon.selected_or_first_available_variant.id | json }} }{% else %}null{% endif %},
     "cartAdd": {{ routes.cart_add_url | append: '.js' | json }},
     "cartChange": {{ routes.cart_change_url | append: '.js' | json }},
