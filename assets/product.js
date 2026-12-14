@@ -546,7 +546,7 @@
   // basketQty: how many of each variant the basket holds, for the stock cap.
   let inBasket = 0;
   let basketQty = {};
-  // Quick tees (Eddie, 22/11/2026): more than 9 across all three quick tee
+  // Quick tees (Eddie, 22/11/2026; 10 from 14/12/2026): more than 10 across all three quick tee
   // products, every colour and size, including the basket, shows a warning
   // that it may take longer. Buy now still works. Their basket lines carry
   // _quick so they can be counted.
@@ -583,9 +583,9 @@
     q('[data-total]').textContent = items(total());
     const bb = q('[data-buy-bulk]');
     if (bb) {
-      // Buy-online garments: no discount meter; from 10 items, point to a quote.
-      // Quick tees: a warning instead, once more than 9 are picked (no hard limit).
-      bb.hidden = QUICK_CAP ? true : n < 10;
+      // Buy-online garments: no discount meter; above 10 items, point to a quote.
+      // Quick tees: a warning instead, once more than 10 are picked (no hard limit).
+      bb.hidden = QUICK_CAP ? true : n <= 10;
       const qw = q('[data-quick-warn]');
       if (qw) qw.hidden = !quickOver();
     } else {
