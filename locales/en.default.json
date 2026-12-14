@@ -54,7 +54,7 @@
     "buy_text_quick": "Pay now. Order before 12pm and we print the same day. We print your artwork as you send it, with no proof.",
     "buy_after_quote": "Send your quote request first. Your buy-now items stay here, ready for checkout.",
     "quote_sent": "Quote request sent",
-    "quick_over": "Express quick print is for up to 10 tees. More may take longer than same day. For more than 10, get a quote for a better price.",
+    "quick_over": "Express print is for up to 10 tees. More may take longer than same day. For more than 10, get a quote for a better price.",
     "back_follows": "One per tee, changes with your tees"
   },
   "customers": {
@@ -346,7 +346,7 @@
     },
     "quick": {
       "eyebrow": "No quote needed",
-      "title": "Quick print tees",
+      "title": "Express print tees",
       "fact_time": "Order before 12pm for same day",
       "card_meta": "Same-day print",
       "strip": "Upload your design, pay online and we print it today. Our classic tee for men, women and kids.",
@@ -523,11 +523,11 @@
     "quick_strip_small": "Subject to stock levels.",
     "quick_strip_terms": "Terms apply",
     "quick_twin_title": "Need 10 or fewer?",
-    "quick_twin_text": "Order our express quick print tee online, no quote needed, printed the same day.",
+    "quick_twin_text": "Order our express print tee online, no quote needed, printed the same day.",
     "quick_twin_cta": "Order online",
     "colour_change": "Change",
     "colour_count": "{{ n }} colours",
-    "quick_over": "Express quick print is for up to 10 tees. More may take longer than same day. For more than 10, get a quote for a better price."
+    "quick_over": "Express print is for up to 10 tees. More may take longer than same day. For more than 10, get a quote for a better price."
   },
   "pages": {
     "faq": {
