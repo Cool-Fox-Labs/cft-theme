@@ -1055,3 +1055,16 @@ div.basket-img { aspect-ratio: 1 }
   .xmas-dates li { flex: 1 1 0; min-width: 0; padding: 10px 8px }
   .xmas-dates b { font-size: 19px }
 }
+/* Standard / Express choice on the classic tees (Eddie, 16/12/2026) */
+.svc { display: grid; gap: 8px }
+.svc-h { margin: 0; font: 600 15px/1.3 var(--f-b); color: var(--ink) }
+.svc-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px }
+.svc-card { display: grid; align-content: start; gap: 4px; padding: 14px 16px; border-radius: 16px; background: var(--card); box-shadow: inset 0 0 0 1px var(--line); color: var(--muted); font-size: 14px; line-height: 1.4; text-decoration: none }
+a.svc-card:hover { box-shadow: inset 0 0 0 1px var(--ink) }
+.svc-card.is-on { box-shadow: inset 0 0 0 2px var(--ink) }
+.svc-name { font: 600 17px/1.2 var(--f-b); color: var(--ink) }
+.svc-card.is-on .svc-name::after { content: " \2713"; color: var(--orange) }
+.svc-tag { font-weight: 600; color: var(--ink) }
+.svc-price { margin-top: 4px; font-weight: 600; color: var(--ink) }
+.ready-ok { margin: 0 0 12px }
+@media (max-width: 520px) { .svc-cards { grid-template-columns: 1fr } }
