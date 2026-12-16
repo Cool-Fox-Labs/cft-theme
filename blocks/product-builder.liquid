@@ -149,36 +149,10 @@
         <h1>{{ product.title | escape }}</h1>
       </div>
       {%- comment -%}
-        Up to 10 pieces (Eddie, 23/11/2026; 10 or fewer from 14/12/2026, express print; moved under the title so it is seen first): the three classic tees point to their
-        same-day quick tee, ordered online with no quote. Only UC301, UC318 and UC306
-        are printed same day, so no other product shows this.
+        Standard / Express choice on the classic tees and their Express twins (Eddie, 16/12/2026).
+        Replaces the old "Need 10 or fewer?" note and the Express facts strip.
       {%- endcomment -%}
-      {%- liquid
-        assign quick_twin = nil
-        case product.handle
-          when 'classic-t-shirt'
-            assign quick_twin = all_products['quick-print-tee-mens']
-          when 'ladies-classic-t-shirt'
-            assign quick_twin = all_products['quick-print-tee-womens']
-          when 'childrens-classic-t-shirt'
-            assign quick_twin = all_products['quick-print-tee-kids']
-        endcase
-      -%}
-      {%- if quote_only and quick_twin and quick_twin.url -%}
-        <p class="buy-bulk"><b>{{ 'product.quick_twin_title' | t }}</b> <span>{{ 'product.quick_twin_text' | t }}</span> <a class="text-btn" href="{{ quick_twin.url }}">{{ 'product.quick_twin_cta' | t }} <span aria-hidden="true">&rarr;</span></a></p>
-      {%- endif -%}
-
-      {%- comment -%} Quick tees (tag quick-tee): same-day facts under the title, for people who land here without seeing the Quick tees page (Eddie, 22/11/2026). {%- endcomment -%}
-      {%- if product.tags contains 'quick-tee' -%}
-        <ul class="quick-strip">
-          <li>{{ 'product.quick_strip_1' | t }}</li>
-          <li>{{ 'product.quick_strip_2' | t }}</li>
-          <li>{{ 'product.quick_strip_3' | t }}</li>
-          <li>{{ 'product.quick_strip_4' | t }}</li>
-          <li>{{ 'product.quick_strip_5' | t }}</li>
-        </ul>
-        <p class="quick-small">{{ 'product.quick_strip_small' | t }}{% if shop.terms_of_service.url %} <a href="{{ shop.terms_of_service.url }}">{{ 'product.quick_strip_terms' | t }}</a>{% endif %}</p>
-      {%- endif -%}
+      {% render 'service-choice', product: product %}
 
       {%- comment -%} Quote-only garments: "Price on quote" sits just above the button (Eddie, 15/11/2026), so the page opens on colour and sizes. Buy-online garments keep their price at the top. {%- endcomment -%}
       {%- comment -%}
@@ -234,7 +208,7 @@
         <div class="step-h"><i>2</i><h2 id="s-design">{{ 'product.step_design' | t }}</h2></div>
         <div class="design-card{% if product.tags contains 'quick-tee' %} design-card-solo{% endif %}" data-design-empty>
           <button type="button" class="route" data-open="designer">
-            <svg class="route-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4.5-1 10-10a2.1 2.1 0 0 0-3-3l-10 10L4 20z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 7l3 3" stroke="currentColor" stroke-width="1.8"/></svg><b>{{ 'product.route_designer' | t }}</b><span>{{ 'product.route_designer_text' | t }}</span>
+            <svg class="route-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4.5-1 10-10a2.1 2.1 0 0 0-3-3l-10 10L4 20z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 7l3 3" stroke="currentColor" stroke-width="1.8"/></svg>{%- if product.tags contains 'quick-tee' -%}<b>{{ 'product.route_upload' | t }}</b><span>{{ 'product.route_upload_text' | t }}</span>{%- else -%}<b>{{ 'product.route_designer' | t }}</b><span>{{ 'product.route_designer_text' | t }}</span>{%- endif -%}
           </button>
           {%- comment -%} Express tees (tag quick-tee): designer only, no 'send your files' or 'email artwork' (Eddie, 16/12/2026). Customers place their own artwork; it is printed as placed. {%- endcomment -%}
           {%- unless product.tags contains 'quick-tee' -%}
@@ -271,6 +245,13 @@
 
       {%- comment -%} Button straight under Sizes (Eddie, 22/11/2026); discount bar and price line sit below it. {%- endcomment -%}
       <div class="cta-box">
+        {%- if product.tags contains 'quick-tee' -%}
+          {%- comment -%} Express: the customer confirms the artwork is print-ready before Buy now (Eddie, 16/12/2026). {%- endcomment -%}
+          <label class="email-art ready-ok">
+            <input type="checkbox" data-print-ready>
+            <span><b>{{ 'product.ready_title' | t }}</b>{{ 'product.ready_text' | t }}</span>
+          </label>
+        {%- endif -%}
         <div class="cta-sum"><span>{{ 'product.your_selection' | t }}</span><b data-sum></b></div>
         <button type="button" class="pill pill-o" data-add>
           {%- if quote_only -%}{{ 'product.add_to_quote' | t }}{%- else -%}{{ 'product.buy_now' | t }}{%- endif -%}
@@ -624,6 +605,8 @@
       "needItemsTitle": {{ 'product.need_items_title' | t | json }},
       "needDesign": {{ 'product.need_design' | t | json }},
       "needDesignTitle": {{ 'product.need_design_title' | t | json }},
+      "readyTitle": {{ 'product.ready_need_title' | t | json }},
+      "readyNeed": {{ 'product.ready_need' | t | json }},
       "needPositionTitle": {{ 'product.need_position_title' | t | json }},
       "failTitle": {{ 'product.fail_title' | t | json }},
       "emailArt": {{ 'product.email_art_line' | t | json }},

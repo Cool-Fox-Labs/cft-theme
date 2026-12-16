@@ -1484,6 +1484,9 @@
     if (!lines.length) { popup(T.needItemsTitle, T.needItems, goTo('[data-sizes]')); return; }
     const later = !st.design && emailArt && emailArt.checked;
     if (!st.design && !later) { popup(T.needDesignTitle, T.needDesign, goTo('[data-design-empty]')); return; }
+    // Express: print-ready artwork must be confirmed (Eddie, 16/12/2026).
+    const ready = q('[data-print-ready]');
+    if (ready && !ready.checked) { popup(T.readyTitle, T.readyNeed, goTo('[data-print-ready]')); return; }
     msg.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     msg.classList.remove('is-added');
     msg.textContent = T.adding;
