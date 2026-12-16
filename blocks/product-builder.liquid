@@ -232,13 +232,16 @@
       {%- comment -%} Order: colour, design, sizes (Eddie, 22/11/2026), so sizes sit right above the price and button. {%- endcomment -%}
       <section class="step" aria-labelledby="s-design">
         <div class="step-h"><i>2</i><h2 id="s-design">{{ 'product.step_design' | t }}</h2></div>
-        <div class="design-card" data-design-empty>
+        <div class="design-card{% if product.tags contains 'quick-tee' %} design-card-solo{% endif %}" data-design-empty>
           <button type="button" class="route" data-open="designer">
             <svg class="route-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4.5-1 10-10a2.1 2.1 0 0 0-3-3l-10 10L4 20z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 7l3 3" stroke="currentColor" stroke-width="1.8"/></svg><b>{{ 'product.route_designer' | t }}</b><span>{{ 'product.route_designer_text' | t }}</span>
           </button>
+          {%- comment -%} Express tees (tag quick-tee): designer only, no 'send your files' or 'email artwork' (Eddie, 16/12/2026). Customers place their own artwork; it is printed as placed. {%- endcomment -%}
+          {%- unless product.tags contains 'quick-tee' -%}
           <button type="button" class="route" data-open="files">
             <svg class="route-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5l-7.8 7.8a5 5 0 0 1-7.1-7.1l8.3-8.3a3.4 3.4 0 0 1 4.8 4.8l-8.2 8.2a1.7 1.7 0 0 1-2.4-2.4l7.5-7.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><b>{{ 'product.route_files' | t }}</b><span>{{ 'product.route_files_text' | t }}</span>
           </button>
+          {%- endunless -%}
         </div>
         <div class="design-card design-set" data-design-set hidden>
           <ul class="chosen" data-design-summary></ul>
@@ -247,10 +250,12 @@
             <button type="button" class="text-btn" data-clear>{{ 'product.remove_design' | t }}</button>
           </div>
         </div>
+        {%- unless product.tags contains 'quick-tee' -%}
         <label class="email-art" data-email-art-wrap>
           <input type="checkbox" data-email-art>
           <span><b>{{ 'product.email_art' | t }}</b>{{ 'product.email_art_text' | t: email: shop.email }}</span>
         </label>
+        {%- endunless -%}
       </section>
 
       <section class="step" aria-labelledby="s-sizes">
