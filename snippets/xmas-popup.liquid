@@ -1,0 +1,38 @@
+{% doc %}
+  Christmas closure pop-up on every page (Eddie, 16/12/2026: people are still ordering,
+  so a pop-up they can't miss). Says when we close, when we're back and that new orders
+  are started when we reopen. Shown once per visit (sessionStorage), closed with the button,
+  the cross, Esc or a click outside. Hides itself from 4 January 2027, like the homepage strip.
+
+  @example
+  {% render 'xmas-popup' %}
+{% enddoc %}
+
+{%- assign today = 'now' | date: '%Y%m%d' | plus: 0 -%}
+{%- if today < 20270104 and request.design_mode == false -%}
+  <dialog class="xmas-pop" id="xmas-pop" aria-labelledby="xmas-pop-title" scroll-lock style="--xmas-bg: url('{{ 'xmas-strip.svg' | asset_url }}')">
+    <form method="dialog" class="xmas-pop-close-x">
+      <button type="submit" aria-label="{{ 'home.xmas.pop_close' | t }}">&times;</button>
+    </form>
+    <span class="xmas-eyebrow">{{ 'home.xmas.pop_eyebrow' | t }}</span>
+    <h2 id="xmas-pop-title">{{ 'home.xmas.pop_title_html' | t }}</h2>
+    <p>{{ 'home.xmas.pop_line_html' | t }}</p>
+    <ol class="xmas-dates">
+      <li><b>{{ 'home.xmas.d2_day' | t }}</b><span>{{ 'home.xmas.d2_text' | t }}</span></li>
+      <li><b>{{ 'home.xmas.d3_day' | t }}</b><span>{{ 'home.xmas.pop_d3_text' | t }}</span></li>
+    </ol>
+    <form method="dialog">
+      <button type="submit" class="xmas-pop-ok" autofocus>{{ 'home.xmas.pop_ok' | t }}</button>
+    </form>
+  </dialog>
+  <script>
+    (function () {
+      var d = document.getElementById('xmas-pop');
+      if (!d || !d.showModal) return;
+      try { if (sessionStorage.getItem('cft-xmas-pop')) return; } catch (e) {}
+      d.addEventListener('close', function () { try { sessionStorage.setItem('cft-xmas-pop', '1'); } catch (e) {} });
+      d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
+      d.showModal();
+    })();
+  </script>
+{%- endif -%}

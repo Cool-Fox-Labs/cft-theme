@@ -1068,3 +1068,19 @@ a.svc-card:hover { box-shadow: inset 0 0 0 1px var(--ink) }
 .svc-price { margin-top: 4px; font-weight: 600; color: var(--ink) }
 .ready-ok { margin: 0 0 12px }
 @media (max-width: 520px) { .svc-cards { grid-template-columns: 1fr } }
+/* Christmas closure pop-up on every page (Eddie, 16/12/2026); hides itself from 4 Jan 2027 */
+.xmas-pop { width: min(520px, calc(100vw - 32px)); max-height: calc(100svh - 32px); overflow: auto; padding: clamp(24px, 4vw, 36px); border: 0; border-radius: 26px; background: var(--xmas-bg) repeat center / 240px 160px, linear-gradient(120deg, #9E1B1B, #B8231F 55%, #7A1414); color: var(--cream); display: none; flex-direction: column; gap: 14px; text-align: left }
+.xmas-pop[open] { display: flex }
+.xmas-pop::backdrop { background: rgba(29,29,27,.6) }
+.xmas-pop h2 { margin: 0; font: 700 clamp(26px, 4vw, 34px)/1.12 var(--f-d); color: var(--cream) }
+.xmas-pop p { margin: 0; font-size: 16px; line-height: 1.5; color: var(--cream) }
+.xmas-pop h2 em, .xmas-pop p em { font-style: normal; color: #FFD27A; white-space: nowrap }
+.xmas-pop p em { font-weight: 700 }
+.xmas-pop .xmas-dates li { flex: 1 1 0 }
+.xmas-pop .xmas-dates li:first-child { background: rgba(241,232,221,.12); box-shadow: inset 0 0 0 1.5px rgba(241,232,221,.35); color: inherit }
+.xmas-pop .xmas-dates li:last-child { background: #FFD27A; box-shadow: none; color: #5E0E0E }
+.xmas-pop-close-x { position: absolute; top: 12px; right: 12px }
+.xmas-pop-close-x button { width: 40px; height: 40px; border: 0; border-radius: 999px; background: rgba(241,232,221,.16); color: var(--cream); font-size: 26px; line-height: 1; cursor: pointer }
+.xmas-pop { position: fixed; inset: 0; margin: auto; height: fit-content }
+.xmas-pop-ok { width: 100%; min-height: 50px; border: 0; border-radius: 999px; background: var(--cream); color: #7A1414; font: 700 17px/1 var(--f-d); cursor: pointer }
+.xmas-pop-ok:hover, .xmas-pop-ok:focus-visible { background: #FFD27A }

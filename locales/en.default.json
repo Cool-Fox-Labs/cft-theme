@@ -342,7 +342,13 @@
       "d2_day": "18 Dec",
       "d2_text": "We close",
       "d3_day": "4 Jan",
-      "d3_text": "Back open"
+      "d3_text": "Back open",
+      "pop_eyebrow": "Christmas closure",
+      "pop_title_html": "Orders placed now will be started on <em>4 January</em>",
+      "pop_line_html": "Our Christmas order deadline has passed. We close on <em>18 December</em> and we're back on <em>4 January</em>, when we'll start your order. You can still order and ask for quotes in the meantime.",
+      "pop_d3_text": "We start your order",
+      "pop_ok": "OK, got it",
+      "pop_close": "Close"
     },
     "quick": {
       "eyebrow": "No quote needed",
